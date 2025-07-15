@@ -80,9 +80,10 @@
       <AssemblyReference>System.Private.Uri</AssemblyReference>
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="865.2,671.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="944.4000000000001,671.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="DT_15_Jours" />
       <Variable x:TypeArguments="sd:DataTable" Name="DT_10_Jours" />
@@ -94,7 +95,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <StateMachine InitialState="{x:Reference __ReferenceID5}" DisplayName="State Machine" sap:VirtualizedContainerService.HintSize="600,648" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <StateMachine InitialState="{x:Reference __ReferenceID5}" DisplayName="State Machine" sap:VirtualizedContainerService.HintSize="873.6,644" sap2010:WorkflowViewState.IdRef="StateMachine_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -134,9 +135,9 @@
                 <State.Entry>
                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Etape 2 - Détection des échéances - Invoke Workflow File (Steps\Etape 2 - Détection des échéances.xaml)" sap:VirtualizedContainerService.HintSize="335.2,144" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Steps\Etape 2 - Détection des échéances.xaml">
                     <ui:InvokeWorkflowFile.Arguments>
-                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DT_10_Jours" />
-                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DT_5_Jours" />
-                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DT_15_Jours" />
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DT_10_Jours">[DT_10_Jours]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DT_5_Jours">[DT_5_Jours]</OutArgument>
+                      <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DT_15_Jours">[DT_15_Jours]</OutArgument>
                       <InArgument x:TypeArguments="sd:DataTable" x:Key="in_DT_Employés">[DT_Employés]</InArgument>
                     </ui:InvokeWorkflowFile.Arguments>
                   </ui:InvokeWorkflowFile>
@@ -185,7 +186,7 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <Transition.To>
-                              <State x:Name="__ReferenceID2" DisplayName="Etape 4 - Suivi et centralisation des réponses " sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_4">
+                              <State x:Name="__ReferenceID2" DisplayName="Etape 4 - Suivi et centralisation des réponses " sap:VirtualizedContainerService.HintSize="379.2,505.6" sap2010:WorkflowViewState.IdRef="State_4">
                                 <State.Entry>
                                   <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Etape 4 - Suivi et centralisation des réponses - Invoke Workflow File (Steps\Etape 4 - Suivi et centralisation des réponses.xaml)" sap:VirtualizedContainerService.HintSize="334.4,144" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Steps\Etape 4 - Suivi et centralisation des réponses.xaml">
                                     <ui:InvokeWorkflowFile.Arguments>
@@ -229,7 +230,7 @@
                                           <Transition DisplayName="" sap2010:WorkflowViewState.IdRef="Transition_5">
                                             <sap:WorkflowViewStateService.ViewState>
                                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                <av:PointCollection x:Key="ConnectorLocation">309.20000000000005,650 309.20000000000005,680 309.00000000000006,680 309.00000000000006,700</av:PointCollection>
+                                                <av:PointCollection x:Key="ConnectorLocation">309.20000000000005,650 309.20000000000005,680 244.20000000000005,680 244.20000000000005,700</av:PointCollection>
                                                 <x:Int32 x:Key="SrcConnectionPointIndex">39</x:Int32>
                                                 <x:Int32 x:Key="DestConnectionPointIndex">38</x:Int32>
                                               </scg:Dictionary>
@@ -239,7 +240,7 @@
                                                 <sap:WorkflowViewStateService.ViewState>
                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                     <av:Point x:Key="ShapeLocation">234.20000000000005,700</av:Point>
-                                                    <av:Size x:Key="ShapeSize">149.6,60</av:Size>
+                                                    <av:Size x:Key="ShapeSize">20,20</av:Size>
                                                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>

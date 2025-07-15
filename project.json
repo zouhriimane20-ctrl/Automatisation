@@ -5,6 +5,8 @@
   "main": "Main.xaml",
   "dependencies": {
     "UiPath.Excel.Activities": "[3.2.1]",
+    "UiPath.GSuite.Activities": "[3.4.1-preview]",
+    "UiPath.Mail.Activities": "[2.4.1-preview]",
     "UiPath.System.Activities": "[25.6.1]"
   },
   "webServices": [],
