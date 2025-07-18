@@ -3,7 +3,7 @@
     <x:Property Name="out_DT_10_Jours" Type="OutArgument(sd:DataTable)" />
     <x:Property Name="out_DT_5_Jours" Type="OutArgument(sd:DataTable)" />
     <x:Property Name="out_DT_15_Jours" Type="OutArgument(sd:DataTable)" />
-    <x:Property Name="in_DT_Employés" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_Filtred_DT_Employés" Type="InArgument(sd:DataTable)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -100,14 +100,14 @@
       <AssemblyReference>System.Memory.Data</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Etape_2___Détection_des_échéances" sap:VirtualizedContainerService.HintSize="867.6,1133.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Etape_2___Détection_des_échéances" sap:VirtualizedContainerService.HintSize="742,1136" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Début Etape 2 - Détection des échéances&quot;]" />
-    <Sequence DisplayName="Clone DataTables" sap:VirtualizedContainerService.HintSize="486.4,56.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="487,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Début Etape 2 - Détection des échéances&quot;]" />
+    <Sequence DisplayName="Clone DataTables" sap:VirtualizedContainerService.HintSize="487,57" sap2010:WorkflowViewState.IdRef="Sequence_7">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -119,7 +119,7 @@
           <OutArgument x:TypeArguments="sd:DataTable">[out_DT_5_Jours]</OutArgument>
         </Assign.To>
         <Assign.Value>
-          <InArgument x:TypeArguments="sd:DataTable">[in_DT_Employés.Clone()]</InArgument>
+          <InArgument x:TypeArguments="sd:DataTable">[in_Filtred_DT_Employés.Clone()]</InArgument>
         </Assign.Value>
       </Assign>
       <Assign sap:VirtualizedContainerService.HintSize="433.6,113.6" sap2010:WorkflowViewState.IdRef="Assign_3">
@@ -127,7 +127,7 @@
           <OutArgument x:TypeArguments="sd:DataTable">[out_DT_10_Jours]</OutArgument>
         </Assign.To>
         <Assign.Value>
-          <InArgument x:TypeArguments="sd:DataTable">[in_DT_Employés.Clone()]</InArgument>
+          <InArgument x:TypeArguments="sd:DataTable">[in_Filtred_DT_Employés.Clone()]</InArgument>
         </Assign.Value>
       </Assign>
       <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="433.6,104.8" sap2010:WorkflowViewState.IdRef="Assign_4">
@@ -135,17 +135,17 @@
           <OutArgument x:TypeArguments="sd:DataTable">[out_DT_15_Jours]</OutArgument>
         </Assign.To>
         <Assign.Value>
-          <InArgument x:TypeArguments="sd:DataTable">[in_DT_Employés.Clone()]</InArgument>
+          <InArgument x:TypeArguments="sd:DataTable">[in_Filtred_DT_Employés.Clone()]</InArgument>
         </Assign.Value>
       </Assign>
     </Sequence>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_DT_Employés]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="486.4,713.6" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_Filtred_DT_Employés]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="487,715" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="row" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,532" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="485,533" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Int32" Name="Nombre_Jours" />
             </Sequence.Variables>
@@ -154,7 +154,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign sap:VirtualizedContainerService.HintSize="451.2,113.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign sap:VirtualizedContainerService.HintSize="451,115" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:Int32">[Nombre_Jours]</OutArgument>
               </Assign.To>
